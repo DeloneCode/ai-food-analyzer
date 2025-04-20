@@ -51,15 +51,23 @@ export async function analyzeFoodImage(base64Image: string): Promise<FoodAnalysi
       max_tokens: 500,
     });
 
-    const result = JSON.parse(response.choices[0].message.content) as FoodAnalysisResult;
+    const content = response.choices[0].message.content;
+    // If content is null or undefined, use empty object
+    const result = JSON.parse(content ?? '{}') as FoodAnalysisResult;
     
     return {
       primaryItem: result.primaryItem || "Unknown food item",
       toppings: Array.isArray(result.toppings) ? result.toppings : [],
       garnishes: Array.isArray(result.garnishes) ? result.garnishes : []
     };
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error analyzing food image:", error);
-    throw new Error("Failed to analyze the food image. Please try again.");
+    
+    // Check if it's a quota error
+    if (error?.error?.type === 'insufficient_quota' || error?.type === 'insufficient_quota') {
+      throw new Error("OpenAI API quota exceeded. Please check your billing details or try again later.");
+    } else {
+      throw new Error("Failed to analyze the food image. Please try again.");
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ExternalLink } from "lucide-react";
 
 interface ErrorDisplayProps {
   message: string;
@@ -6,6 +7,8 @@ interface ErrorDisplayProps {
 }
 
 export default function ErrorDisplay({ message, onDismiss }: ErrorDisplayProps) {
+  const isApiQuotaError = message.includes("OpenAI API quota exceeded");
+  
   return (
     <div className="mb-8">
       <div className="rounded-lg border border-red-200 bg-red-50 p-4 shadow-sm">
@@ -19,8 +22,29 @@ export default function ErrorDisplay({ message, onDismiss }: ErrorDisplayProps) 
             <h3 className="text-sm font-medium text-red-800">Error</h3>
             <div className="mt-2 text-sm text-red-700">
               <p>{message}</p>
+              
+              {isApiQuotaError && (
+                <div className="mt-2 text-xs text-gray-600">
+                  <p>Your OpenAI API key has run out of credits or doesn't have access to this model. You can:</p>
+                  <ul className="list-disc ml-5 mt-1 space-y-1">
+                    <li>Check your billing status on the OpenAI website</li>
+                    <li>Add payment method to your OpenAI account</li>
+                    <li>Create a new API key with proper permissions</li>
+                  </ul>
+                  <a 
+                    href="https://platform.openai.com/account/billing" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center text-blue-600 hover:text-blue-800"
+                  >
+                    Visit OpenAI Billing
+                    <ExternalLink className="ml-1 h-3 w-3" />
+                  </a>
+                </div>
+              )}
             </div>
-            <div className="mt-4">
+            
+            <div className="mt-4 flex space-x-3">
               <Button 
                 variant="outline"
                 onClick={onDismiss}
@@ -28,6 +52,18 @@ export default function ErrorDisplay({ message, onDismiss }: ErrorDisplayProps) 
               >
                 Dismiss
               </Button>
+              
+              {isApiQuotaError && (
+                <a 
+                  href="https://help.openai.com/en/articles/6891831-api-error-handling" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  <Button variant="link" className="text-sm text-blue-600 hover:text-blue-800">
+                    Help
+                  </Button>
+                </a>
+              )}
             </div>
           </div>
         </div>
