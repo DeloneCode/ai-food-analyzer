@@ -1,0 +1,114 @@
+Absolutely — here’s a **Product Requirements Document (PRD)** formatted for an AI coding assistant or dev team, using a tech-agnostic approach while specifying UI styling with **[shadcn/ui](https://ui.shadcn.com/)** for the frontend where applicable.
+
+---
+
+# 📄 Product Requirements Document (PRD)  
+**Project Title:** AI-Powered Ingredient Identifier  
+**Version:** 1.0  
+**Author:** [Your Name]  
+**Last Updated:** 2025-04-20
+
+---
+
+## 🧠 Summary
+
+Create a responsive web application that enables users to upload a photo of food and receive AI-generated identification of the primary item, toppings, and garnishes using OpenAI's GPT-4 Vision model.
+
+---
+
+## 🎯 Goals
+
+- Enable users to upload images via web/mobile interface.
+- Process the uploaded image using OpenAI Vision/GPT-4-Turbo with image input support.
+- Extract structured food metadata: **primary item**, **toppings**, **garnishes**, etc.
+- Display the AI’s output in a clean, user-friendly layout.
+- Ensure the app is functional across devices and simple to extend in the future.
+
+---
+
+## 📦 Core Features
+
+### 1. Image Upload Interface
+- File input (drag & drop and/or button).
+- Accept common image formats (JPG, PNG, HEIC).
+- Validate file size and type before submission.
+- Display uploaded preview before processing.
+- **UI components styled with [shadcn/ui]**
+
+### 2. API Integration
+- Image is sent to OpenAI’s Vision API or GPT-4-Turbo with image support.
+- Request includes a predefined prompt (provided post-engagement).
+- Image can be encoded as base64 or hosted via a temporary URL.
+- Response should be parsed for structured categories:
+  - **Primary item**
+  - **Toppings**
+  - **Garnishes**
+  - (Optional: Notes or AI confidence)
+
+### 3. Output Display
+- Clearly structured result section.
+- Semantic headings (e.g., “Main Item”, “Toppings”, “Garnishes”).
+- Styled cards or sections using `shadcn/ui` components.
+- Optionally, show original image alongside results.
+
+### 4. UI/UX Expectations
+- Minimal, clean, responsive UI.
+- Mobile and tablet friendly.
+- Use of Tailwind CSS with `shadcn/ui` components:
+  - `Card`, `Textarea`, `Input`, `Button`, `Skeleton`, `Alert`, etc.
+- Error handling and loading states (e.g., spinner or skeleton loader).
+
+---
+
+## 🚀 Optional & Scalable Features
+- Option to save results to a lightweight database (e.g., Supabase, Airtable).
+- User authentication (for future versioning).
+- API usage analytics (OpenAI token consumption, logging).
+- Image history / result tracking.
+
+---
+
+## 📡 Technical Requirements
+
+### Tech Stack (Flexible / Agnostic)
+- **Frontend**: Must support `shadcn/ui` (Tailwind + Radix UI).
+- **Backend/API Layer**:
+  - Can be serverless (Vercel Functions, Cloudflare Workers, etc.) or traditional (Node.js, Python).
+- **Image Handling**:
+  - Base64 conversion or temporary cloud storage (e.g., Cloudinary, S3).
+- **OpenAI Integration**:
+  - Use GPT-4 Vision or GPT-4 Turbo with image input capabilities.
+  - Must handle multi-part/form-data or image URL as input.
+
+---
+
+## ✅ Deliverables
+
+- Hosted or preview deployment of the application.
+- Working image upload and AI integration pipeline.
+- Responsive frontend with result display.
+- Clean codebase with comments and README for handoff.
+- Short implementation notes or process documentation.
+
+---
+
+## 🔍 Success Criteria
+
+| Metric                            | Target                         |
+|----------------------------------|--------------------------------|
+| Image upload success rate        | 95%+                           |
+| OpenAI API response accuracy     | Consistent structured output   |
+| Time to response (avg)           | < 5 seconds                    |
+| Mobile responsiveness            | 100% compatible                |
+| Usability feedback (internal)    | Positive initial tests         |
+
+---
+
+## 📎 Notes
+
+- Full OpenAI prompt template will be shared post-handoff or upon engagement.
+- Avoid vendor lock-in to allow future migration or enhancements.
+
+---
+
+Let me know if you'd like this as a Markdown or Notion-compatible doc, or if you'd like me to help scaffold out the project structure in code!
